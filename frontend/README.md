@@ -42,7 +42,7 @@ The grid, labels, styling, accessible value table, prediction requests, and prec
 
 ### What to expect from the backend
 
-The current student backend always returns Pop with 50% confidence. Changing sliders updates the solid track polygon immediately. The app clears the previous result during a request, so the dashed reference briefly disappears and returns when the response arrives. With this mock, it returns to the same Pop reference. This exercise does not train or replace the classifier.
+Workshop 6 originally used a mock response. With Workshop 9 complete, the bundled model returns a live genre and confidence. The solid track polygon follows slider changes immediately. The dashed reference appears when the latest prediction arrives. See the [Workshop 9 setup](../README.MD) to run both servers.
 
 The dashed polygon represents feature averages, not genre probabilities. A larger polygon does not mean a better track or higher confidence. Shape similarity alone does not explain the classifier's decision.
 

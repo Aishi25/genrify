@@ -120,14 +120,14 @@ export function GenrifyWorkspace({ client, debounceMs = 300 }: GenrifyWorkspaceP
       try {
 
         // Send validated audio features to the backend for genre prediction.
-        const nextResult = await client.predict(features, controller.signal);
+        const nextResult = await /* W9 04 */ Promise.reject<GenrePrediction>(new Error("Finish the prediction request exercise"));
 
         // Ignore the response if a newer request exists or this one was canceled.
         if (version !== requestVersion.current || controller.signal.aborted) return;
 
         // Save the prediction and update the UI to show success.
-        setResult(nextResult);
-        setStatus("success");
+        setResult(/* W9 05 */ null);
+        setStatus(/* W9 06 */ "loading");
 
       } catch (requestError) {
 
@@ -285,8 +285,8 @@ export function GenrifyWorkspace({ client, debounceMs = 300 }: GenrifyWorkspaceP
 export default function App() {
 
   // Read the backend URL from environment variables.
-  // Default to localhost:8000 when running the application locally.
-  const apiUrl = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
+  // Use the Vite proxy by default during local development.
+  const apiUrl = import.meta.env.VITE_API_URL ?? (import.meta.env.DEV ? "/api" : "http://localhost:8000");
 
   // Create the prediction API client and reuse it unless the URL changes.
   const client = useMemo(() => createPredictionClient(apiUrl), [apiUrl]);

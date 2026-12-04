@@ -179,7 +179,7 @@ export function createPredictionClient(
         let payload: unknown;
         try {
           // Read the JSON response; a successful HTTP status alone does not validate its contents.
-          payload = await /* W9 02 */ response.text();
+          payload = await response.json();
         } catch (error) {
           if (signal?.aborted) throw new DOMException("The request was cancelled.", "AbortError");
           if (timedOut) {
@@ -197,7 +197,7 @@ export function createPredictionClient(
             { cause: error },
           );
         }
-        if (/* W9 03 */ false) throw createHttpError(response.status, payload);
+        if (!response.ok) throw createHttpError(response.status, payload);
 
         // Reject unexpected response data before returning the result to React.
         const result = parseGenrePrediction(payload);

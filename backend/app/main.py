@@ -19,7 +19,7 @@ app = FastAPI(title="Genrify Genre API", version="0.1.0", lifespan=lifespan)
 # Exact browser origins for the direct local development connection.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[],  # W9 01
+    allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )

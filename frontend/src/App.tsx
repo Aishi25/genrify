@@ -120,14 +120,14 @@ export function GenrifyWorkspace({ client, debounceMs = 300 }: GenrifyWorkspaceP
       try {
 
         // Send validated audio features to the backend for genre prediction.
-        const nextResult = await /* W9 04 */ Promise.reject<GenrePrediction>(new Error("Finish the prediction request exercise"));
+        const nextResult = await client.predict(features, controller.signal);
 
         // Ignore the response if a newer request exists or this one was canceled.
         if (version !== requestVersion.current || controller.signal.aborted) return;
 
         // Save the prediction and update the UI to show success.
-        setResult(/* W9 05 */ null);
-        setStatus(/* W9 06 */ "loading");
+        setResult(nextResult);
+        setStatus("success");
 
       } catch (requestError) {
 

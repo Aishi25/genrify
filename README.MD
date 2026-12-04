@@ -1,8 +1,10 @@
-# Genrify Workshop 9 — Student starter
+# Genrify Workshop 9 — Live prediction
 
-Complete exactly six `W9` blanks in the three files below. The model, API setup, sliders and radar are supplied. Keep the code around each marker and replace only the placeholder expression. The app builds before you fill in the blanks. The prediction panel can show an error until the exercise is finished.
+Genrify sends the track settings to the bundled model and updates the genre and radar chart from the response. For the six fill-in-the-blank exercises, use the [Workshop 9 student starter](https://github.com/Aishi25/genrify/tree/df3231bfbb7ebc1d4da1cd6eca3f00a0e021119a).
 
 ## If you already have `.venv`
+
+See [Local Development](LOCAL_DEVELOPMENT.md) for a quick command reference.
 
 Open two terminals in the Genrify folder containing `requirements.txt`. Use the Python inside `.venv` directly. If the dependencies are already installed, paste these commands as shown. Keep both terminals open.
 
@@ -41,7 +43,7 @@ First install only: if Python packages are missing, run the same environment’s
 
 Check [API health](http://127.0.0.1:8000/health) for `"source":"model"`, then [open Genrify](http://127.0.0.1:5173/).
 
-## Fill in the six blanks
+## Workshop 9 exercise reference
 
 | Find | File | Task |
 | --- | --- | --- |
@@ -49,7 +51,7 @@ Check [API health](http://127.0.0.1:8000/health) for `"source":"model"`, then [o
 | `W9 02` and `W9 03` | `frontend/src/services/prediction.ts` | Decode the response and detect HTTP errors. |
 | `W9 04`, `W9 05`, and `W9 06` | `frontend/src/App.tsx` | Await the prediction, store the response, and update the status. |
 
-Afterwards, change a slider and check that the request returns a live result and the radar updates.
+Change a slider and check that the request returns a live result and the radar updates.
 
 ## Demo presets and checkpoints
 
